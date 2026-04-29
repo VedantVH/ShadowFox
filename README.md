@@ -80,11 +80,11 @@ python House.py
 cd ShadowFox/shadowFox_intermediate
 python Car.py
 ```
-*Note: This will train the model, save EDA plots, and start a Flask server on `http://127.0.0.1:5000/`. You can send POST requests to `/predict` with car features to get price estimates.*
+*Note: this will train the model, save eda plots, and start a flask server on `http://127.0.0.1:5000/`. you can send post requests to `/predict` with car features to get price estimates.*
 
 ### Running the Advanced Project
 ```bash
 cd ShadowFox/ShadowFox_Advanced
 python advanced.py
 ```
-*Note: The advanced NLP project may require significant RAM and compute time. Running it on a CUDA-enabled GPU is highly recommended.*
+
