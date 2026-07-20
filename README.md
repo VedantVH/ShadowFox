@@ -145,13 +145,3 @@ Please follow [PEP 8](https://peps.python.org/pep-0008/) style guidelines and in
 These projects were developed as part of the **ShadowFox Internship** program — a hands-on ML internship focused on applied machine learning, NLP, and model deployment.
 
 ---
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
-
----
-
-<p align="center">
-  Made with ❤️ by <a href="https://github.com/VedantVH">Vedant Honnangi</a>
-</p>
