@@ -1,7 +1,6 @@
 # ML Projects
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)
-![Last Commit](https://img.shields.io/github/last-commit/VedantVH/ML-Projects)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 > A curated collection of **Machine Learning** and **NLP** projects spanning beginner to advanced levels, developed during the **ShadowFox Internship** program.
