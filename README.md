@@ -1,90 +1,157 @@
-# ShadowFox Machine Learning Projects
+# ML Projects
 
-Welcome to the **ShadowFox** repository! This repository contains a collection of Machine Learning (ML) and Natural Language Processing (NLP) projects categorized into three difficulty levels: Beginner, Intermediate, and Advanced.
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Last Commit](https://img.shields.io/github/last-commit/VedantVH/ML-Projects)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-## Repository Structure
+> A curated collection of **Machine Learning** and **NLP** projects spanning beginner to advanced levels, developed during the **ShadowFox Internship** program.
+
+---
+
+## 📁 Repository Structure
 
 ```
-ShadowFox/
-├── shadowFox_beginner/      # Beginner-level ML project
-├── shadowFox_intermediate/  # Intermediate-level ML project with API deployment
-└── ShadowFox_Advanced/      # Advanced-level NLP and LLM project
+ML-Projects/
+├── 01_beginner/                  # House Price Prediction
+│   ├── house_price_prediction.py
+│   └── README.md
+│
+├── 02_intermediate/              # Car Price Prediction & REST API
+│   ├── car_price_prediction.py
+│   ├── car_data.csv
+│   └── README.md
+│
+├── 03_advanced/                  # NLP Pipeline (DistilBERT + GPT-2 + LangChain)
+│   ├── nlp_pipeline.py
+│   └── README.md
+│
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Projects Overview
+## 🚀 Projects at a Glance
 
-### 1. Beginner: Boston House Price Prediction
-**Path:** `shadowFox_beginner/House.py`
-
-This project focuses on predicting house prices using the Boston Housing dataset. It covers the entire machine learning pipeline, including:
-- Loading and profiling data.
-- Handling missing values and data preprocessing.
-- Training various regression models (Linear Regression, Random Forest, Gradient Boosting, XGBoost, etc.).
-- Evaluating model performance using RMSE, R2, and MAE.
-- Generating Feature Importance and SHAP values plots.
-- Saving the best-performing model locally using `joblib`.
-
-### 2. Intermediate: Car Selling Price Prediction & Flask API
-**Path:** `shadowFox_intermediate/Car.py`
-
-An end-to-end ML project that predicts car selling prices based on historical data. Key features include:
-- Exploratory Data Analysis (EDA) and saving insights as correlation and distribution plots.
-- Feature engineering (e.g., calculating car age).
-- Model selection and hyperparameter tuning using `RandomizedSearchCV` on a Random Forest Regressor.
-- Model evaluation and saving feature importance plots.
-- **Deployment:** Exposes the trained model via a local Flask API allowing REST POST requests for live predictions.
-
-### 3. Advanced: NLP Pipeline with DistilBERT, GPT-2, and LangChain
-**Path:** `ShadowFox_Advanced/advanced.py`
-
-A deep learning and advanced NLP pipeline showcasing several powerful concepts:
-- **DistilBERT Fine-tuning:** Training a `distilbert-base-uncased` model for sequence classification on the IMDB sentiment dataset.
-- **Inference & Evaluation:** Analyzing accuracy, precision, recall, and F1 scores, along with manual inference.
-- **Text Generation:** Using GPT-2 to generate creative text based on various prompts.
-- **LangChain Integration:** Combining HuggingFace pipelines with LangChain to build an LLM prompt chain.
+| # | Project | Level | Techniques | Key Libraries |
+|---|---|---|---|---|
+| 01 | [House Price Prediction](./01_beginner/) | 🟢 Beginner | Regression, Feature Engineering, SHAP | scikit-learn, XGBoost, SHAP |
+| 02 | [Car Price Prediction & API](./02_intermediate/) | 🟡 Intermediate | Regression, Hyperparameter Tuning, REST API | scikit-learn, Flask |
+| 03 | [NLP Pipeline](./03_advanced/) | 🔴 Advanced | NLP, Transformer Fine-tuning, Text Generation, LLM Chaining | PyTorch, HuggingFace, LangChain |
 
 ---
 
-## Prerequisites & Installation
+## 🧰 Prerequisites & Installation
 
-To run these scripts, you'll need Python installed on your system. You can install the required dependencies using `pip`:
+Ensure you have **Python 3.9+** installed.
 
 ```bash
-# Core Machine Learning Dependencies
-pip install pandas numpy matplotlib seaborn scikit-learn
+# Clone the repository
+git clone https://github.com/VedantVH/ML-Projects.git
+cd ML-Projects
 
-# Advanced Modeling & Interpretability (Optional but recommended for the beginner project)
-pip install xgboost lightgbm catboost shap
+# (Recommended) Create a virtual environment
+python -m venv venv
+source venv/bin/activate       # macOS / Linux
+# venv\Scripts\activate        # Windows
 
-# Flask (Required for intermediate project API)
-pip install flask
-
-# Deep Learning and NLP (Required for advanced project)
-pip install torch transformers datasets tqdm langchain langchain-community
+# Install all dependencies
+pip install -r requirements.txt
 ```
 
 ---
 
-## Usage Instructions
+## 🏃 Running the Projects
 
-### Running the Beginner Project
+### 01 — House Price Prediction
+
 ```bash
-cd ShadowFox/shadowFox_beginner
-python House.py
+cd 01_beginner
+python house_price_prediction.py
 ```
 
-### Running the Intermediate Project (Model + API)
-```bash
-cd ShadowFox/shadowFox_intermediate
-python Car.py
-```
-*Note: this will train the model, save eda plots, and start a flask server on `http://127.0.0.1:5000/`. you can send post requests to `/predict` with car features to get price estimates.*
+> The dataset is auto-fetched from OpenML if `boston.csv` is not present locally.
 
-### Running the Advanced Project
+---
+
+### 02 — Car Price Prediction & Flask API
+
 ```bash
-cd ShadowFox/ShadowFox_Advanced
-python advanced.py
+cd 02_intermediate
+python car_price_prediction.py
 ```
 
+Once training completes, the Flask API starts at `http://127.0.0.1:5000`.
+
+**Sample Request**
+
+```bash
+curl -X POST http://127.0.0.1:5000/predict \
+     -H "Content-Type: application/json" \
+     -d '{"Car_Name":"maruti","Year":2017,"Present_Price":5.59,
+          "Kilometers_Driven":27000,"Fuel_Type":"Petrol",
+          "Seller_Type":"Dealer","Transmission":"Manual","Owner":0}'
+```
+
+---
+
+### 03 — NLP Pipeline
+
+```bash
+cd 03_advanced
+python nlp_pipeline.py
+```
+
+> ⚠️ First run downloads DistilBERT and GPT-2 weights (~500 MB). A CUDA GPU is recommended but not required.
+
+---
+
+## 📦 Dependencies
+
+All project dependencies are listed in [`requirements.txt`](./requirements.txt).
+
+| Category | Packages |
+|---|---|
+| Core ML | `scikit-learn`, `numpy`, `pandas` |
+| Visualisation | `matplotlib`, `seaborn` |
+| Boosting | `xgboost`, `lightgbm`, `catboost` |
+| Explainability | `shap` |
+| Deep Learning | `torch`, `transformers`, `datasets` |
+| API | `flask` |
+| LLM Chaining | `langchain`, `langchain-community` |
+| Utilities | `tqdm`, `joblib`, `scipy` |
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/my-improvement`)
+3. Commit your changes (`git commit -m "feat: add my improvement"`)
+4. Push to the branch (`git push origin feature/my-improvement`)
+5. Open a Pull Request
+
+Please follow [PEP 8](https://peps.python.org/pep-0008/) style guidelines and include docstrings for all new functions.
+
+---
+
+## 🏅 Acknowledgement
+
+These projects were developed as part of the **ShadowFox Internship** program — a hands-on ML internship focused on applied machine learning, NLP, and model deployment.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/VedantVH">Vedant Honnangi</a>
+</p>
